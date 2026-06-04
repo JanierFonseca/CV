@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Janier Fonseca Fernández - CV Profesional</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #e0eafc 0%, #cfdef3 100%);
+            padding: 2rem 1.5rem;
+            color: #1e2a3e;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        /* fondo animado / dinámico - gránulos sutiles */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 40%, rgba(255,255,245,0.2) 2%, transparent 2.5%),
+                              radial-gradient(circle at 80% 70%, rgba(70,130,200,0.08) 1.5%, transparent 2%);
+            background-size: 48px 48px, 32px 32px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .cv-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        /* tarjeta principal con glassmorphism + sombra moderna */
+        .cv-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(0px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* HEADER con gradiente dinámico e imagen sutil */
+        .cv-header {
+            background: linear-gradient(135deg, #0b2b3b 0%, #1b4f6e 100%);
+            padding: 2rem 2.5rem;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            position: relative;
+        }
+
+        .header-info h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.4rem;
+            line-height: 1.2;
+        }
+
+        .header-info .profesion-tag {
+            display: inline-block;
+            background: rgba(255,255,240,0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.35rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(255,255,245,0.3);
+        }
+
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-bar span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.3rem 0.9rem;
+            border-radius: 30px;
+            transition: all 0.2s ease;
+        }
+        
+        .contact-bar a {
+            color: white;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .contact-bar a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-bar i {
+            font-size: 1rem;
+        }
+
+        /* Estilo para la foto de perfil */
+        .header-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #f0f4f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+            border: 3px solid #ffda99;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .header-avatar:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        }
+
+        .header-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* cuerpo principal */
+        .cv-body {
+            display: grid;
+            grid-template-columns: 1fr 2.2fr;
+            gap: 0;
+        }
+
+        /* sidebar izquierdo */
+        .sidebar {
+            background: #f8fafd;
+            padding: 1.8rem 1.8rem;
+            border-right: 1px solid #e2edf2;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #1b4f6e;
+            border-left: 4px solid #2c7da0;
+            padding-left: 0.75rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-title i {
+            font-size: 1.1rem;
+            color: #2c7da0;
+        }
+
+        .personal-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .personal-detail i {
+            width: 24px;
+            color: #2c7da0;
+            font-size: 1rem;
+        }
+        
+        .personal-detail a {
+            color: #1e2a3e;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .personal-detail a:hover {
+            color: #2c7da0;
+            text-decoration: underline;
+        }
+
+        .skill-item, .license-item {
+            background: white;
+            border-radius: 30px;
+            padding: 0.3rem 1rem;
+            margin-bottom: 0.6rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: inline-block;
+            margin-right: 0.5rem;
+            border: 1px solid #e0ecf0;
+        }
+
+        .license-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .license-badge {
+            background: #eef2f9;
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        /* lado derecho experiencia */
+        .main-content {
+            padding: 1.8rem 2rem;
+        }
+
+        .job-entry, .edu-entry, .cert-entry {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #dce7ef;
+        }
+
+        .job-title {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #0f3b4f;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+        }
+
+        .job-company {
+            font-weight: 600;
+            color: #2c7da0;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        .job-desc {
+            font-size: 0.9rem;
+            color: #2c3e44;
+            list-style-type: none;
+            padding-left: 1rem;
+        }
+
+        .job-desc li {
+            margin-bottom: 0.3rem;
+            display: flex;
+            gap: 0.6rem;
+            align-items: baseline;
+        }
+
+        .job-desc li i {
+            color: #2c7da0;
+            font-size: 0.7rem;
+            margin-top: 0.35rem;
+            width: 16px;
+        }
+
+        .badge-cert {
+            background: #e9f1f5;
+            border-radius: 12px;
+            padding: 0.4rem 1rem;
+            display: inline-block;
+            margin-right: 0.8rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .profile-text {
+            background: #eef3fa;
+            padding: 1rem 1.2rem;
+            border-radius: 24px;
+            margin-bottom: 1.8rem;
+            font-size: 0.92rem;
+            color: #1e3b46;
+            border-left: 5px solid #2c7da0;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #cbdde6;
+            margin: 0.8rem 0;
+        }
+
+        footer {
+            background: #f1f6fa;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.7rem;
+            color: #5a7a8c;
+            border-top: 1px solid #dfebf0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* responsive */
+        @media (max-width: 780px) {
+            .cv-body {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e2edf2;
+            }
+            .cv-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            .contact-bar {
+                justify-content: center;
+            }
+            .header-info h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cv-wrapper">
+    <div class="cv-card">
+        <!-- header con gradiente moderno y FOTO REAL (foto1.jpeg) -->
+        <div class="cv-header">
+            <div class="header-info">
+                <h1>Janier Fonseca Fernández</h1>
+                <div class="profesion-tag">
+                    <i class="fas fa-leaf"></i> Especialista agrícola & operario polivalente
+                </div>
+                <div class="contact-bar">
+                    <span><i class="fas fa-id-card"></i> 7-0251-0002</span>
+                    <span><i class="fas fa-envelope"></i> janierfonseca10@gmail.com</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Estero Damas, Quepos, Costa Rica</span>
+                    <span><i class="fas fa-calendar-alt"></i> 29 años</span>
+                </div>
+            </div>
+            <div class="header-avatar">
+                <img src="foto1.jpeg" alt="Foto de Janier Fonseca Fernández" onerror="this.onerror=null; this.src='https://via.placeholder.com/110x110?text=Janier';">
+            </div>
+        </div>
+
+        <div class="cv-body">
+            <!-- columna izquierda: datos personales + habilidades + licencias -->
+            <div class="sidebar">
+                <!-- Perfil profesional resumido (adicional) -->
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-user-check"></i> Perfil</div>
+                    <div style="font-size: 0.85rem; line-height: 1.5; background:#fff; padding:0.8rem; border-radius:20px;">
+                        Responsable, honesto y comprometido. Experiencia en labores agrícolas, manejo de agroquímicos, control de plagas, mensajería y atención en ferretería. Excelente actitud, trabajo en equipo y adaptabilidad.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-address-card"></i> Datos Personales</div>
+                    <div class="personal-detail">
+                        <i class="fab fa-whatsapp"></i> 
+                        <a href="https://wa.me/50664525068" target="_blank" rel="noopener noreferrer">+506 6452 5068 (WhatsApp)</a>
+                    </div>
+                    <div class="personal-detail">
+                        <i class="fas fa-phone-alt"></i> 
+                        <a href="tel:+50664525068">+506 6452 5068 (Llamada)</a>
+                    </div>
+                    <div class="personal-detail"><i class="fas fa-id-card"></i> Cédula: 7-0251-0002</div>
+                    <div class="personal-detail"><i class="fas fa-home"></i> Estero Damas, Damas, Quepos</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-tachometer-alt"></i> Competencias clave</div>
+                    <div>
+                        <span class="skill-item"><i class="fas fa-tractor"></i> Manejo agroquímicos</span>
+                        <span class="skill-item"><i class="fas fa-bug"></i> Control de plagas</span>
+                        <span class="skill-item"><i class="fas fa-truck"></i> Mensajería / Conductor</span>
+                        <span class="skill-item"><i class="fas fa-store"></i> Atención ferretería</span>
+                        <span class="skill-item"><i class="fas fa-chalkboard-user"></i> BPA certificado</span>
+                        <span class="skill-item"><i class="fas fa-handshake"></i> Trabajo en equipo</span>
+                        <span class="skill-item"><i class="fas fa-clock"></i> Puntualidad</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-motorcycle"></i> Licencias de conducir</div>
+                    <div class="license-list">
+                        <div class="license-badge"><i class="fas fa-motorcycle"></i> A2 - Motocicleta</div>
+                        <div class="license-badge"><i class="fas fa-car"></i> B1 - Vehículo Liviano</div>
+                    </div>
+                    <hr>
+                    <div style="margin-top: 8px;"><i class="fas fa-language"></i> Español nativo · disposición bilingüe básica</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-graduation-cap"></i> Formación</div>
+                    <div><strong>Primaria completa</strong></div>
+                    <div style="font-size:0.85rem; margin-top: 5px;">Secundaria incompleta · Formación complementaria en cursos técnicos agrícolas.</div>
+                </div>
+            </div>
+
+            <!-- lado derecho: experiencia y certificaciones -->
+            <div class="main-content">
+                <!-- Cita profesional / introducción dinámica -->
+                <div class="profile-text">
+                    <i class="fas fa-quote-left" style="margin-right: 8px; opacity: 0.7;"></i> 
+                    Persona proactiva, con alta capacidad de aprendizaje y adaptación a distintos entornos. Experiencia verificada en campo agrícola, control biológico de plagas y atención al cliente. Constante superación.
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-briefcase"></i> Experiencia Laboral</div>
+                    
+                    <div class="job-entry">
+                        <div class="job-title">Operario Agrícola / Control de Plagas <span style="font-size:0.75rem; font-weight:normal;">Finca Dapasa</span></div>
+                        <div class="job-company"><i class="fas fa-seedling"></i> Finca Dapasa · Sector agrícola</div>
+                        <ul class="job-desc">
+                            <li><i class="fas fa-check-circle"></i> Mantenimiento de cultivos y aplicación segura de agroquímicos bajo estándares de seguridad.</li>
+                            <li><i class="fas fa-check-circle"></i> Cumplimiento riguroso de las Buenas Prácticas Agrícolas (BPA) y normativas ambientales.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-entry">
+                        <div class="job-title">Asistente de Producción Agrícola <span style="font-size:0.75rem;">Área Plátano · Finca La Ligia</span></div>
+                        <div class="job-company"><i class="fas fa-apple-alt"></i> Finca La Ligia · Especialidad plátano</div>
+                        <ul class="job-desc">
+                            <li><i class="fas fa-check-circle"></i> Control biológico de plagas, implementación de métodos sostenibles en plantaciones.</li>
+                            <li><i class="fas fa-check-circle"></i> Apoyo en el manejo integral, monitoreo de cultivos y cosecha.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-entry">
+                        <div class="job-title">Asistente de Ferretería <span style="font-size:0.75rem;">Materiales Salazar</span></div>
+                        <div class="job-company"><i class="fas fa-hard-hat"></i> Materiales Salazar · Atención e inventario</div>
+                        <ul class="job-desc">
+                            <li><i class="fas fa-check-circle"></i> Atención al cliente presencial y telefónica, resolución de consultas técnicas.</li>
+                            <li><i class="fas fa-check-circle"></i> Control de inventario, organización de productos y despacho eficiente de materiales.</li>
+                        </ul>
+                    </div>
+
+                    <div class="job-entry">
+                        <div class="job-title">Mensajero / Conductor <span style="font-size:0.75rem;">Z Express Mensajería, Quepos</span></div>
+                        <div class="job-company"><i class="fas fa-shipping-fast"></i> Z Express Mensajería</div>
+                        <ul class="job-desc">
+                            <li><i class="fas fa-check-circle"></i> Reparto puntual de paquetes y documentos en rutas urbanas y rurales.</li>
+                            <li><i class="fas fa-check-circle"></i> Conducción responsable de motocicleta y vehículo liviano, con alto sentido de responsabilidad.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- certificaciones destacadas -->
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-certificate"></i> Capacitación & Certificaciones</div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 5px;">
+                        <span class="badge-cert"><i class="fas fa-check-circle"></i> BPA – MAG Costa Rica</span>
+                        <span class="badge-cert"><i class="fas fa-check-circle"></i> Controladores Biológicos – Tecnológico de Costa Rica</span>
+                    </div>
+                    <div style="margin-top: 1rem; background:#eef2fa; padding:0.8rem; border-radius: 20px;">
+                        <i class="fas fa-leaf" style="color:#1b4f6e;"></i> <strong>Buenas Prácticas Agrícolas (BPA) </strong>– Certificación oficial del Ministerio de Agricultura y Ganadería.<br>
+                        <i class="fas fa-microscope" style="color:#1b4f6e; margin-top:5px; display:inline-block;"></i> <strong>Curso de Controladores Biológicos</strong> – TEC Costa Rica, especializado en gestión ecológica de plagas.
+                    </div>
+                </div>
+
+                <!-- valores agregados -->
+                <div class="section">
+                    <div class="section-title"><i class="fas fa-heart"></i> Valores & Actitud</div>
+                    <div style="display:flex; flex-wrap:wrap; gap: 8px;">
+                        <span class="skill-item" style="background:#eef0f5;">🌟 Responsabilidad</span>
+                        <span class="skill-item" style="background:#eef0f5;">🤝 Honestidad</span>
+                        <span class="skill-item" style="background:#eef0f5;">📈 Compromiso</span>
+                        <span class="skill-item" style="background:#eef0f5;">⚡ Actitud positiva</span>
+                        <span class="skill-item" style="background:#eef0f5;">🧠 Rápido aprendizaje</span>
+                        <span class="skill-item" style="background:#eef0f5;">🌱 Adaptabilidad</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <i class="fas fa-map-pin"></i> Disponibilidad inmediata · Residencia en Quepos, Costa Rica · Referencias laborales disponibles bajo solicitud.
+        </footer>
+    </div>
+</div>
+
+<!-- script para interacciones dinámicas -->
+<script>
+    (function() {
+        // Animación de entrada con Intersection Observer
+        const animatedElements = document.querySelectorAll('.job-entry, .badge-cert, .skill-item, .license-badge, .profile-text');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        animatedElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(10px)';
+            el.style.transition = 'opacity 0.4s ease, transform 0.3s ease';
+            observer.observe(el);
+        });
+        
+        // efecto hover en contactos del header
+        const contactSpans = document.querySelectorAll('.contact-bar span');
+        contactSpans.forEach(span => {
+            span.addEventListener('mouseenter', (e) => {
+                span.style.backgroundColor = 'rgba(255,255,240,0.25)';
+                span.style.transition = '0.2s';
+            });
+            span.addEventListener('mouseleave', () => {
+                span.style.backgroundColor = 'rgba(255,255,255,0.1)';
+            });
+        });
+        
+        // Efecto brillo dinámico al header (radial gradient follow mouse)
+        const header = document.querySelector('.cv-header');
+        if(header) {
+            header.addEventListener('mousemove', (e) => {
+                const { clientX, clientY } = e;
+                const rect = header.getBoundingClientRect();
+                const x = ((clientX - rect.left) / rect.width) * 100;
+                const y = ((clientY - rect.top) / rect.height) * 100;
+                header.style.background = `radial-gradient(circle at ${x}% ${y}%, #124a64, #083144)`;
+            });
+            header.addEventListener('mouseleave', () => {
+                header.style.background = "linear-gradient(135deg, #0b2b3b 0%, #1b4f6e 100%)";
+            });
+        }
+
+        // año dinámico en footer
+        const footer = document.querySelector('footer');
+        if(footer) {
+            const yearSpan = document.createElement('span');
+            yearSpan.style.marginLeft = '12px';
+            yearSpan.innerHTML = `· CV actualizado ${new Date().getFullYear()}`;
+            footer.appendChild(yearSpan);
+        }
+
+        // Si la imagen no se carga, mostrar un placeholder estilizado
+        const fotoPerfil = document.querySelector('.header-avatar img');
+        if (fotoPerfil) {
+            fotoPerfil.addEventListener('error', function() {
+                this.style.objectFit = 'contain';
+                this.style.padding = '10px';
+                this.alt = 'Janier Fonseca';
+            });
+        }
+        
+        console.log("CV Profesional con foto.jpeg y enlaces a WhatsApp/llamada activos");
+    })();
+</script>
+</body>
+</html>
